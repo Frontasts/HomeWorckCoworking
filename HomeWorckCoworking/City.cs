@@ -91,13 +91,8 @@ namespace HomeWorckCoworking
             return false;
         }
 
-        public void DeleteFrelancerFromAllCoworking(string coworkingName, string freelancerName)
+        public void DeleteFrelancerFromAllCoworking(string freelancerName)
         {
-            if (coworkingName == null || coworkingName == string.Empty)
-            {
-                return;
-            }
-
             if (freelancerName == null || freelancerName == string.Empty)
             {
                 return;
@@ -105,10 +100,7 @@ namespace HomeWorckCoworking
 
             foreach (Coworking coworking in _coworking)
             {
-                if (coworking.GetName() == coworkingName)
-                {
-                    coworking.DeleteFreelancer(freelancerName);
-                }
+                coworking.DeleteFreelancer(freelancerName);
             }
         }
 
