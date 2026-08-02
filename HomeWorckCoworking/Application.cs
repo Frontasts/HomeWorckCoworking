@@ -8,11 +8,11 @@ namespace HomeWorckCoworking
 {
     public class Application
     {
-        private const char managementCityCommand = '1';
-        private const char managementCoworkingCommand = '2';
-        private const char managementFreelancerCommand = '3';
-        private const char ExitCommand = 'e';
-        private const bool intercept = true;
+        private const char _ManagementCityCommand = '1';
+        private const char _ManagementCoworkingCommand = '2';
+        private const char _ManagementFreelancerCommand = '3';
+        private const char _ExitCommand = 'e';
+        private const bool _Intercept = true;
 
         private List<City> _cities = new List<City>();
 
@@ -26,15 +26,15 @@ namespace HomeWorckCoworking
 
                 switch (inputCommand)
                 {
-                    case managementCityCommand:
+                    case _ManagementCityCommand:
                         ManagementCity();
                         break;
 
-                    case managementCoworkingCommand:
+                    case _ManagementCoworkingCommand:
                         ManagementCoworking();
                         break;
 
-                    case managementFreelancerCommand:
+                    case _ManagementFreelancerCommand:
                         ManagementFreelancer();
                         break;
 
@@ -51,29 +51,29 @@ namespace HomeWorckCoworking
                 Console.Clear();
                 Console.WriteLine("--Сеть коворкингов \"ООО КОВОРКИНГ\"--");
                 Console.WriteLine("--Главное меню--");
-                Console.WriteLine($"{managementCityCommand}. Управление городом");
-                Console.WriteLine($"{managementCoworkingCommand}. Управление коворкингами");
-                Console.WriteLine($"{managementFreelancerCommand}. Управление фрилансерами");
+                Console.WriteLine($"{_ManagementCityCommand}. Управление городом");
+                Console.WriteLine($"{_ManagementCoworkingCommand}. Управление коворкингами");
+                Console.WriteLine($"{_ManagementFreelancerCommand}. Управление фрилансерами");
                 Console.WriteLine("(Для выбора пункта меню, нажмите на соответсвующию кнопку)");
 
                 char inputKey = Console.ReadKey().KeyChar;
 
                 switch (inputKey)
                 {
-                    case managementCityCommand:
+                    case _ManagementCityCommand:
                         isValidInputKey = true;
-                        return managementCityCommand;
+                        return _ManagementCityCommand;
                         break;
 
-                    case managementCoworkingCommand:
+                    case _ManagementCoworkingCommand:
                         isValidInputKey = true;
-                        return managementCoworkingCommand;
+                        return _ManagementCoworkingCommand;
                         break;
 
 
-                    case managementFreelancerCommand:
+                    case _ManagementFreelancerCommand:
                         isValidInputKey = true;
-                        return managementFreelancerCommand;
+                        return _ManagementFreelancerCommand;
                         break;
                 }
             }
@@ -86,9 +86,9 @@ namespace HomeWorckCoworking
             const char DeleteCityCommand = '2';
             const char ViewAllCityCommand = '3';
 
-            bool s = true;
+            bool isManagementCity = true;
 
-            while (s)
+            while (isManagementCity)
             {
                 Console.Clear();
 
@@ -99,7 +99,7 @@ namespace HomeWorckCoworking
                 Console.WriteLine($"{ViewAllCityCommand}. Отобразить все города");
                 Console.WriteLine("(Для выбора пункта меню, нажмите на соответсвующию кнопку)");
 
-                char inputKey = Console.ReadKey(intercept).KeyChar;
+                char inputKey = Console.ReadKey(_Intercept).KeyChar;
 
                 if (inputKey == AddCityCommand)
                 {
@@ -107,13 +107,13 @@ namespace HomeWorckCoworking
 
                     Console.WriteLine("\n Введите название города");
                     Console.WriteLine("Название города должно быть от 4 символов");
-                    Console.WriteLine($"Чтобы выйти напишите \"{ExitCommand}\"");
+                    Console.WriteLine($"Чтобы выйти напишите \"{_ExitCommand}\"");
 
                     while (isValidCityName == false)
                     {
                         string cityName = Console.ReadLine().Trim();
 
-                        if (cityName.ToUpper() == ExitCommand.ToString())
+                        if (cityName.ToUpper() == _ExitCommand.ToString())
                         {
                             isValidCityName = true;
                         }
@@ -129,7 +129,7 @@ namespace HomeWorckCoworking
 
                             Console.WriteLine("Город успешно добавлен!");
                             Console.WriteLine("Для продолжения нажмите любую кнопку");
-                            Console.ReadKey(intercept);
+                            Console.ReadKey(_Intercept);
                         }
                     }
                 }
@@ -139,13 +139,13 @@ namespace HomeWorckCoworking
 
                     Console.WriteLine("\n--Введите название города для удаления--");
                     Console.WriteLine("-Название города должно быть от 4 символов-");
-                    Console.WriteLine($"Чтобы выйти напишите \"{ExitCommand}\"");
+                    Console.WriteLine($"Чтобы выйти напишите \"{_ExitCommand}\"");
 
                     while (isValidCityName == false)
                     {
                         string cityName = Console.ReadLine().Trim();
 
-                        if (cityName.ToUpper() == ExitCommand.ToString())
+                        if (cityName.ToUpper() == _ExitCommand.ToString())
                         {
                             isValidCityName = true;
                         }
@@ -174,7 +174,7 @@ namespace HomeWorckCoworking
 
                                 Console.WriteLine("Город успешно удалён!");
                                 Console.WriteLine("Для продолжения нажмите любую кнопку");
-                                Console.ReadKey(intercept);
+                                Console.ReadKey(_Intercept);
                             }
                             else 
                             {
@@ -194,19 +194,19 @@ namespace HomeWorckCoworking
                         }
 
                         Console.WriteLine("Для продолжения нажмите любую кнопку");
-                        Console.ReadKey(intercept);
+                        Console.ReadKey(_Intercept);
                     }
                     else
                     {
                         Console.WriteLine(_cities.Count);
                         Console.WriteLine("В системе нет городов!");
                         Console.WriteLine("Для продолжения нажмите любую кнопку");
-                        Console.ReadKey(intercept);
+                        Console.ReadKey(_Intercept);
                     }
                 }
-                else if (inputKey == ExitCommand)
+                else if (inputKey == _ExitCommand)
                 {
-                    s = false;
+                    isManagementCity = false;
                 }
             }
         }
