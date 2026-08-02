@@ -14,5 +14,10 @@ namespace HomeWorckCoworking
         {
             _name = name;
         }
+
+        public string GetName()
+        {
+            return _name;
+        }
     }
 }
