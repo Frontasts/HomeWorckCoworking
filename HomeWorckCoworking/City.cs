@@ -67,6 +67,27 @@ namespace HomeWorckCoworking
             return false;
         }
 
+        public void DeleteFrelancerFromAllCoworking(string coworkingName, string frelancerName)
+        {
+            if (coworkingName == null || coworkingName == string.Empty)
+            {
+                return;
+            }
+
+            if (frelancerName == null || frelancerName == string.Empty)
+            {
+                return;
+            }
+
+            foreach (Coworking coworking in _coworking)
+            {
+                if (coworking.GetName() == coworkingName)
+                {
+                    coworking.DeleteFrelancer(frelancerName);
+                }
+            }
+        }
+
         public string GetName()
         {
             return _name;
