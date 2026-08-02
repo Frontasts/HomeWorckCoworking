@@ -11,7 +11,7 @@ namespace HomeWorckCoworking
         private const char _ManagementCityCommand = '1';
         private const char _ManagementCoworkingCommand = '2';
         private const char _ManagementFreelancerCommand = '3';
-        private const char _ExitCommand = 'E';
+        private const char _ExitCommand = 'Е';
         private const bool _Intercept = true;
 
         private List<City> _cities = new List<City>();
@@ -39,6 +39,9 @@ namespace HomeWorckCoworking
                         ManagementFreelancer();
                         break;
 
+                    case _ExitCommand:
+                        isRunProgram = false;
+                        break;
                 }
             }
         }
@@ -55,6 +58,7 @@ namespace HomeWorckCoworking
                 Console.WriteLine($"{_ManagementCityCommand}. Управление городом");
                 Console.WriteLine($"{_ManagementCoworkingCommand}. Управление коворкингами");
                 Console.WriteLine($"{_ManagementFreelancerCommand}. Управление фрилансерами");
+                Console.WriteLine($"{_ExitCommand}. Выход");
                 Console.WriteLine("(Для выбора пункта меню, нажмите на соответсвующию кнопку)");
 
                 char inputKey = Console.ReadKey().KeyChar;
@@ -75,6 +79,11 @@ namespace HomeWorckCoworking
                     case _ManagementFreelancerCommand:
                         isValidInputKey = true;
                         return _ManagementFreelancerCommand;
+                        break;
+
+                    case _ExitCommand:
+                        isValidInputKey= true;
+                        return _ExitCommand;
                         break;
                 }
             }
@@ -98,6 +107,7 @@ namespace HomeWorckCoworking
                 Console.WriteLine($"{AddCityCommand}. Добавить город");
                 Console.WriteLine($"{DeleteCityCommand}. Удалить город");
                 Console.WriteLine($"{ViewAllCityCommand}. Отобразить все города");
+                Console.WriteLine($"{_ExitCommand}. Выход");
                 Console.WriteLine("(Для выбора пункта меню, нажмите на соответсвующию кнопку)");
 
                 char inputKey = Console.ReadKey(_Intercept).KeyChar;
@@ -229,6 +239,7 @@ namespace HomeWorckCoworking
                 Console.WriteLine($"{AddCoworkingCommand}. Добавить коворкинг");
                 Console.WriteLine($"{DeleteCoworkingCommand}. Удалить коворкинг");
                 Console.WriteLine($"{ViewAllCoworkingCommand}. Отобразить все коворкинги");
+                Console.WriteLine($"{_ExitCommand}. Выход");
                 Console.WriteLine("(Для выбора пункта меню, нажмите на соответсвующию кнопку)");
 
                 char inputKey = Console.ReadKey(_Intercept).KeyChar;
@@ -431,6 +442,7 @@ namespace HomeWorckCoworking
                 Console.WriteLine($"{ViewAllFreelancerCommand}. Отобразить всех фрилансеров");
                 Console.WriteLine($"{AddSubscriptionCommand}. Добавить абонемент фрилансеру");
                 Console.WriteLine($"{DeleteSubscriptionCommand}. Удалить абонемент фрилансеру");
+                Console.WriteLine($"{_ExitCommand}. Выход");
                 Console.WriteLine("(Для выбора пункта меню, нажмите на соответсвующию кнопку)");
 
                 char inputKey = Console.ReadKey(_Intercept).KeyChar;
