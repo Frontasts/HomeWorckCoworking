@@ -67,6 +67,30 @@ namespace HomeWorckCoworking
             return false;
         }
 
+        public bool AddFreelancerToCoworking(string coworkingName, Freelancer freelancer)
+        {
+            if (coworkingName == null || coworkingName == string.Empty)
+            {
+                return false;
+            }
+
+            if (freelancer == null)
+            {
+                return false;
+            }
+
+            foreach (Coworking coworking in _coworking)
+            {
+                if (coworking.GetName() == coworkingName)
+                {
+                    coworking.AddFreelancer(freelancer);
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
         public void DeleteFrelancerFromAllCoworking(string coworkingName, string freelancerName)
         {
             if (coworkingName == null || coworkingName == string.Empty)
