@@ -459,7 +459,8 @@ namespace HomeWorckCoworking
                         {
                             isValidFreelancerName = true;
                             Freelancer freelancer = new Freelancer(freelancerName);
-                            
+                            _freelancers.Add(freelancer);
+
                             Console.WriteLine("Фрилансер успешно создан!");
                             Console.WriteLine("Для продолжения нажмите любую кнопку");
                             Console.ReadKey(_Intercept);
@@ -628,10 +629,11 @@ namespace HomeWorckCoworking
                                                 if (targetFreelancer != null)
                                                 {
                                                     bool isSubscription = targetCity.AddFreelancerToCoworking(coworkingName, targetFreelancer);
-                                                    
+
                                                     if (isSubscription)
                                                     {
                                                         isValidCoworkingName = true;
+                                                        isValidFreelancerName = true;
 
                                                         Console.WriteLine("Абонемент успешно добавлен!");
                                                         Console.WriteLine("Для продолжения нажмите любую кнопку");
@@ -639,6 +641,7 @@ namespace HomeWorckCoworking
                                                     }
                                                     else
                                                     {
+                                                        isValidFreelancerName = true;
                                                         Console.WriteLine("Ошибка: Такого каворкинга не существует");
                                                     }
                                                 }
@@ -739,6 +742,7 @@ namespace HomeWorckCoworking
                                                 if (isSubscription)
                                                 {
                                                     isValidCoworkingName = true;
+                                                    isValidFreelancerName = true;
 
                                                     Console.WriteLine("Абонемент успешно удалён!");
                                                     Console.WriteLine("Для продолжения нажмите любую кнопку");
@@ -746,6 +750,7 @@ namespace HomeWorckCoworking
                                                 }
                                                 else
                                                 {
+                                                    isValidFreelancerName = true;
                                                     Console.WriteLine("Ошибка: Такого каворкинга не существует");
                                                 }
                                             }
