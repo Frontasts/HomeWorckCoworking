@@ -9,23 +9,23 @@ namespace HomeWorckCoworking
     public class Coworking
     {
         private string _name;
-        private List<Freelancer> _frencers;
+        private List<Freelancer> _frelancers;
 
         public Coworking(string name)
         {
             _name = name;
-            _frencers = new List<Freelancer>();
+            _frelancers = new List<Freelancer>();
         }
 
         public bool GetFrelancerNameAt(int index, out string frelancerName)
         {
-            if (_frencers.Count() < index || index == null || index < 0)
+            if (_frelancers.Count() < index || index == null || index < 0)
             {
                 frelancerName = "";
                 return false;
             }
 
-            frelancerName = _frencers[index].GetName();
+            frelancerName = _frelancers[index].GetName();
             return true;
         }
 
