@@ -15,6 +15,7 @@ namespace HomeWorckCoworking
         private const bool _Intercept = true;
 
         private List<City> _cities = new List<City>();
+        private List<Freelancer> _freelancers = new List<Freelancer>();
 
         public void Run()
         {
@@ -411,7 +412,142 @@ namespace HomeWorckCoworking
 
         private void ManagementFreelancer()
         {
+            const char AddFreelancerCommand = '1';
+            const char DeleteFreelancerCommand = '2';
+            const char ViewAllFreelancerCommand = '3';
 
+            bool isManagementFreelancer = true;
+
+            while (isManagementFreelancer)
+            {
+                Console.Clear();
+
+                Console.WriteLine("--Сеть коворкингов \"ООО КОВОРКИНГ\"--");
+                Console.WriteLine("--Управление коворкингами--");
+                Console.WriteLine($"{AddFreelancerCommand}. Создать фрилансера в систему");
+                Console.WriteLine($"{DeleteFreelancerCommand}. Удалить фрилансера");
+                Console.WriteLine($"{ViewAllFreelancerCommand}. Отобразить всех фрилансеров");
+                Console.WriteLine("(Для выбора пункта меню, нажмите на соответсвующию кнопку)");
+
+                char inputKey = Console.ReadKey(_Intercept).KeyChar;
+
+                if (inputKey == AddFreelancerCommand)
+                {
+                    bool isValidFreelancerName = false;
+
+                    Console.WriteLine("\n Введите имя фрилансера");
+                    Console.WriteLine("Имя должно быть от 3 символов");
+                    Console.WriteLine($"Чтобы выйти напишите \"{_ExitCommand}\"");
+
+                    while (isValidFreelancerName == false)
+                    {
+                        string freelancerName = Console.ReadLine().Trim();
+
+                        if (freelancerName.ToUpper() == _ExitCommand.ToString())
+                        {
+                            isValidFreelancerName = true;
+                        }
+                        else if (freelancerName == null || freelancerName.Length < 3)
+                        {
+                            Console.WriteLine("Ошибка: Имя меньше 3 символов!");
+                        }
+                        else
+                        {
+                            Freelancer freelancer = new Freelancer(freelancerName);
+                            
+                            Console.WriteLine("Фрилансер успешно создан!");
+                            Console.WriteLine("Для продолжения нажмите любую кнопку");
+                            Console.ReadKey(_Intercept);
+                        }
+                    }
+                }
+                else if (inputKey == DeleteFreelancerCommand)
+                {
+                    bool isValidFreelancerName = false;
+
+                    Console.WriteLine("\n Введите имя фрилансера для удаления");
+                    Console.WriteLine("Имя должно быть от 3 символов");
+                    Console.WriteLine($"Чтобы выйти напишите \"{_ExitCommand}\"");
+
+                    while (isValidFreelancerName == false)
+                    {
+                        string freelancerName = Console.ReadLine().Trim();
+
+                        if (freelancerName.ToUpper() == _ExitCommand.ToString())
+                        {
+                            isValidFreelancerName = true;
+                        }
+                        else if (freelancerName == null || freelancerName.Length < 3)
+                        {
+                            Console.WriteLine("Ошибка: Имя города меньше 3 символов!");
+                        }
+                        else
+                        {
+                            Freelancer targetFrelancer = null;
+
+                            foreach (Freelancer freelancer in _freelancers)
+                            {
+                                if (freelancer.GetName() == freelancerName)
+                                {
+                                    targetFrelancer = freelancer;
+                                }
+                            }
+
+                            bool isListCoworkingNotOver = true;
+
+                            if (targetFrelancer == null)
+                            {
+                                Console.WriteLine("Фрилансер с этим именем не найден в системе!");
+                            }
+                            else
+                            {
+                                foreach (City city in _cities)
+                                {
+                                    for (int index = 0; isListCoworkingNotOver; index++)
+                                    {
+                                        isListCoworkingNotOver = city.GetNameCoworkingAt(index, out string coworkingName);
+                                        city.DeleteFrelancerFromCoworking(coworkingName, targetFrelancer.GetName());
+                                    }
+                                }
+                                _freelancers.Remove(targetFrelancer);
+
+                                Console.WriteLine("Фрилансер успешно удалён!");
+                                Console.WriteLine("Для продолжения нажмите любую кнопку");
+                                Console.ReadKey(_Intercept);
+                            }
+                        }
+                    }
+                }
+                else if (inputKey == ViewAllFreelancerCommand)
+                {
+                    if (_cities.Count > 0)
+                    {
+                        foreach (City city in _cities)
+                        {
+                            bool isListCoworkingNotOver = true;
+
+                            for (int index = 0; isListCoworkingNotOver; index++)
+                            {
+                                isListCoworkingNotOver = city.GetNameCoworkingAt(index, out string coworkingName);
+                                Console.WriteLine(coworkingName);
+                            }
+                        }
+
+                        Console.WriteLine("Для продолжения нажмите любую кнопку");
+                        Console.ReadKey(_Intercept);
+                    }
+                    else
+                    {
+                        Console.WriteLine("В системе нет городов!");
+                        Console.WriteLine("Для продолжения нажмите любую кнопку");
+                        Console.ReadKey(_Intercept);
+                    }
+                }
+                else if (inputKey == _ExitCommand)
+                {
+                    isManagementFreelancer = false;
+                }
+            }
         }
     }
 }
