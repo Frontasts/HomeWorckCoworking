@@ -11,7 +11,7 @@ namespace HomeWorckCoworking
         private const char _ManagementCityCommand = '1';
         private const char _ManagementCoworkingCommand = '2';
         private const char _ManagementFreelancerCommand = '3';
-        private const char _ExitCommand = 'e';
+        private const char _ExitCommand = 'E';
         private const bool _Intercept = true;
 
         private List<City> _cities = new List<City>();
@@ -412,9 +412,11 @@ namespace HomeWorckCoworking
 
         private void ManagementFreelancer()
         {
-            const char AddFreelancerCommand = '1';
+            const char CreateFreelancerCommand = '1';
             const char DeleteFreelancerCommand = '2';
             const char ViewAllFreelancerCommand = '3';
+            const char AddSubscriptionCommand = '4';
+            const char DeleteSubscriptionCommand = '5';
 
             bool isManagementFreelancer = true;
 
@@ -424,14 +426,16 @@ namespace HomeWorckCoworking
 
                 Console.WriteLine("--Сеть коворкингов \"ООО КОВОРКИНГ\"--");
                 Console.WriteLine("--Управление коворкингами--");
-                Console.WriteLine($"{AddFreelancerCommand}. Создать фрилансера в систему");
+                Console.WriteLine($"{CreateFreelancerCommand}. Создать фрилансера в систему");
                 Console.WriteLine($"{DeleteFreelancerCommand}. Удалить фрилансера");
                 Console.WriteLine($"{ViewAllFreelancerCommand}. Отобразить всех фрилансеров");
+                Console.WriteLine($"{AddSubscriptionCommand}. Добавить абонемент фрилансеру");
+                Console.WriteLine($"{DeleteSubscriptionCommand}. Удалить абонемент фрилансеру");
                 Console.WriteLine("(Для выбора пункта меню, нажмите на соответсвующию кнопку)");
 
                 char inputKey = Console.ReadKey(_Intercept).KeyChar;
 
-                if (inputKey == AddFreelancerCommand)
+                if (inputKey == CreateFreelancerCommand)
                 {
                     bool isValidFreelancerName = false;
 
@@ -453,6 +457,7 @@ namespace HomeWorckCoworking
                         }
                         else
                         {
+                            isValidFreelancerName = true;
                             Freelancer freelancer = new Freelancer(freelancerName);
                             
                             Console.WriteLine("Фрилансер успешно создан!");
@@ -479,7 +484,7 @@ namespace HomeWorckCoworking
                         }
                         else if (freelancerName == null || freelancerName.Length < 3)
                         {
-                            Console.WriteLine("Ошибка: Имя города меньше 3 символов!");
+                            Console.WriteLine("Ошибка: Имя меньше 3 символов!");
                         }
                         else
                         {
@@ -506,6 +511,7 @@ namespace HomeWorckCoworking
                                     city.DeleteFrelancerFromAllCoworking(targetFrelancer.GetName());
                                 }
                                 _freelancers.Remove(targetFrelancer);
+                                isValidFreelancerName = true;
 
                                 Console.WriteLine("Фрилансер успешно удалён!");
                                 Console.WriteLine("Для продолжения нажмите любую кнопку");
@@ -537,6 +543,227 @@ namespace HomeWorckCoworking
                         Console.WriteLine("В системе нет городов!");
                         Console.WriteLine("Для продолжения нажмите любую кнопку");
                         Console.ReadKey(_Intercept);
+                    }
+                }
+                else if (inputKey == AddSubscriptionCommand)
+                {
+                    bool isValidCityName = false;
+
+                    Console.WriteLine("\n Введите название города для добавленния абоннемента");
+                    Console.WriteLine("Название города должно быть от 4 символов");
+                    Console.WriteLine($"Чтобы выйти напишите \"{_ExitCommand}\"");
+
+                    while (isValidCityName == false)
+                    {
+                        string cityName = Console.ReadLine().Trim();
+
+                        if (cityName.ToUpper() == _ExitCommand.ToString())
+                        {
+                            isValidCityName = true;
+                        }
+                        else if (cityName == null || cityName.Length < 4)
+                        {
+                            Console.WriteLine("Ошибка: Имя города меньше 4 символов!");
+                        }
+                        else
+                        {
+                            City targetCity = null;
+
+                            foreach (City city in _cities)
+                            {
+                                if (city.GetName() == cityName)
+                                {
+                                    targetCity = city;
+                                }
+                            }
+
+                            if (targetCity != null)
+                            {
+                                isValidCityName = true;
+                                bool isValidCoworkingName = false;
+
+                                while (isValidCoworkingName == false)
+                                {
+                                    Console.WriteLine("Введите название коворкинга");
+                                    Console.WriteLine("Название коворкинга должно быть от 4 символов");
+                                    Console.WriteLine($"Чтобы выйти напишите \"{_ExitCommand}\"");
+
+                                    string coworkingName = Console.ReadLine().Trim();
+
+                                    if (coworkingName.ToUpper() == _ExitCommand.ToString())
+                                    {
+                                        isValidCoworkingName = true;
+                                    }
+                                    else if (coworkingName == null || coworkingName.Length < 4)
+                                    {
+                                        Console.WriteLine("Ошибка: Имя коворкинга меньше 4 символов!");
+                                    }
+                                    else
+                                    {
+                                        Console.WriteLine("Введите имя фрилансера");
+                                        Console.WriteLine("Имя должно быть от 3 символов");
+                                        Console.WriteLine($"Чтобы выйти напишите \"{_ExitCommand}\"");
+
+                                        bool isValidFreelancerName = false;
+
+                                        while (isValidFreelancerName == false)
+                                        {
+                                            string freelancerName = Console.ReadLine().Trim();
+
+                                            if (freelancerName.ToUpper() == _ExitCommand.ToString())
+                                            {
+                                                isValidFreelancerName = true;
+                                            }
+                                            else if (freelancerName == null || freelancerName.Length < 3)
+                                            {
+                                                Console.WriteLine("Ошибка: Имя меньше 3 символов!");
+                                            }
+                                            else
+                                            {
+                                                Freelancer targetFreelancer = null;
+
+                                                foreach (Freelancer freelancer in _freelancers)
+                                                {
+                                                    if (freelancer.GetName() == freelancerName)
+                                                    {
+                                                        targetFreelancer = freelancer;
+                                                    }
+                                                }
+
+                                                if (targetFreelancer != null)
+                                                {
+                                                    bool isSubscription = targetCity.AddFreelancerToCoworking(coworkingName, targetFreelancer);
+                                                    
+                                                    if (isSubscription)
+                                                    {
+                                                        isValidCoworkingName = true;
+
+                                                        Console.WriteLine("Абонемент успешно добавлен!");
+                                                        Console.WriteLine("Для продолжения нажмите любую кнопку");
+                                                        Console.ReadKey(_Intercept);
+                                                    }
+                                                    else
+                                                    {
+                                                        Console.WriteLine("Ошибка: Такого каворкинга не существует");
+                                                    }
+                                                }
+                                                else
+                                                {
+                                                    Console.WriteLine("Фрилансера с этим именем не существует");
+                                                }
+                                            }
+                                        }
+                                    }
+
+                                }
+                            }
+                            else
+                            {
+                                Console.WriteLine("В системе не найден город с этим именем!");
+                            }
+                        }
+                    }
+                }
+                else if (inputKey == DeleteSubscriptionCommand)
+                {
+                    bool isValidCityName = false;
+
+                    Console.WriteLine("\n Введите название города для удаления абоннемента");
+                    Console.WriteLine("Название города должно быть от 4 символов");
+                    Console.WriteLine($"Чтобы выйти напишите \"{_ExitCommand}\"");
+
+                    while (isValidCityName == false)
+                    {
+                        string cityName = Console.ReadLine().Trim();
+
+                        if (cityName.ToUpper() == _ExitCommand.ToString())
+                        {
+                            isValidCityName = true;
+                        }
+                        else if (cityName == null || cityName.Length < 4)
+                        {
+                            Console.WriteLine("Ошибка: Имя города меньше 4 символов!");
+                        }
+                        else
+                        {
+                            City targetCity = null;
+
+                            foreach (City city in _cities)
+                            {
+                                if (city.GetName() == cityName)
+                                {
+                                    targetCity = city;
+                                }
+                            }
+
+                            if (targetCity != null)
+                            {
+                                isValidCityName = true;
+                                bool isValidCoworkingName = false;
+
+                                while (isValidCoworkingName == false)
+                                {
+                                    Console.WriteLine("Введите название коворкинга");
+                                    Console.WriteLine("Название коворкинга должно быть от 4 символов");
+                                    Console.WriteLine($"Чтобы выйти напишите \"{_ExitCommand}\"");
+
+                                    string coworkingName = Console.ReadLine().Trim();
+
+                                    if (coworkingName.ToUpper() == _ExitCommand.ToString())
+                                    {
+                                        isValidCoworkingName = true;
+                                    }
+                                    else if (coworkingName == null || coworkingName.Length < 4)
+                                    {
+                                        Console.WriteLine("Ошибка: Имя коворкинга меньше 4 символов!");
+                                    }
+                                    else
+                                    {
+                                        Console.WriteLine("Введите имя фрилансера");
+                                        Console.WriteLine("Имя должно быть от 3 символов");
+                                        Console.WriteLine($"Чтобы выйти напишите \"{_ExitCommand}\"");
+
+                                        bool isValidFreelancerName = false;
+
+                                        while (isValidFreelancerName == false)
+                                        {
+                                            string freelancerName = Console.ReadLine().Trim();
+
+                                            if (freelancerName.ToUpper() == _ExitCommand.ToString())
+                                            {
+                                                isValidFreelancerName = true;
+                                            }
+                                            else if (freelancerName == null || freelancerName.Length < 3)
+                                            {
+                                                Console.WriteLine("Ошибка: Имя меньше 3 символов!");
+                                            }
+                                            else
+                                            {
+                                                bool isSubscription = targetCity.DeleteFrelancerFromCoworking(coworkingName, freelancerName);
+
+                                                if (isSubscription)
+                                                {
+                                                    isValidCoworkingName = true;
+
+                                                    Console.WriteLine("Абонемент успешно удалён!");
+                                                    Console.WriteLine("Для продолжения нажмите любую кнопку");
+                                                    Console.ReadKey(_Intercept);
+                                                }
+                                                else
+                                                {
+                                                    Console.WriteLine("Ошибка: Такого каворкинга не существует");
+                                                }
+                                            }
+                                        }
+                                    }
+
+                                }
+                            }
+                            else
+                            {
+                                Console.WriteLine("В системе не найден город с этим именем!");
+                            }
+                        }
                     }
                 }
                 else if (inputKey == _ExitCommand)
