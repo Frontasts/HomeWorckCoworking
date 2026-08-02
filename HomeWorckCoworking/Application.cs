@@ -8,17 +8,35 @@ namespace HomeWorckCoworking
 {
     public class Application
     {
+        private const char managementCityCommand = '1';
+        private const char managementCoworkingCommand = '2';
+        private const char managementFreelancerCommand = '3';
+        private const char ExitCommand = 'E';
+
         public void Run()
         {
+            char inputCommand = MainMenu();
 
+            switch (inputCommand) 
+            {
+                case managementCityCommand:
+                    ManagementCity();
+                    break; 
+
+                case managementCoworkingCommand:
+                    ManagementCoworking();
+                    break; 
+
+                case managementFreelancerCommand: 
+                    ManagementFreelancer();
+                    break;
+
+            }
         }
 
         private char MainMenu()
         {
             bool isValidInputKey = false;
-            const char managementCityCommand = '1';
-            const char managementCoworkingCommand = '2';
-            const char managementFreelancerCommand = '3';
 
             while (isValidInputKey == false)
             {
@@ -52,6 +70,21 @@ namespace HomeWorckCoworking
                 }
             }
             return ' ';
+        }
+
+        private void ManagementCity()
+        {
+
+        }
+
+        private void ManagementCoworking()
+        {
+
+        }
+
+        private void ManagementFreelancer()
+        {
+
         }
     }
 }
