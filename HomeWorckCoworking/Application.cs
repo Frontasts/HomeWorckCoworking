@@ -522,17 +522,12 @@ namespace HomeWorckCoworking
                 }
                 else if (inputKey == ViewAllFreelancerCommand)
                 {
-                    if (_cities.Count > 0)
+                    if (_freelancers.Count > 0)
                     {
-                        foreach (City city in _cities)
+                        foreach (Freelancer freelancer in _freelancers)
                         {
-                            bool isListCoworkingNotOver = true;
-
-                            for (int index = 0; isListCoworkingNotOver; index++)
-                            {
-                                isListCoworkingNotOver = city.GetNameCoworkingAt(index, out string coworkingName);
-                                Console.WriteLine(coworkingName);
-                            }
+                            string freelancerName = freelancer.GetName();
+                            Console.WriteLine(freelancerName);
                         }
 
                         Console.WriteLine("Для продолжения нажмите любую кнопку");
@@ -540,7 +535,7 @@ namespace HomeWorckCoworking
                     }
                     else
                     {
-                        Console.WriteLine("В системе нет городов!");
+                        Console.WriteLine("В системе нет фрилансеров!");
                         Console.WriteLine("Для продолжения нажмите любую кнопку");
                         Console.ReadKey(_Intercept);
                     }
