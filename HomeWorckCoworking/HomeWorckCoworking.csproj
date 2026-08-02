@@ -45,6 +45,7 @@
   <ItemGroup>
     <Compile Include="City.cs" />
     <Compile Include="Coworking.cs" />
+    <Compile Include="Freelancer.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
