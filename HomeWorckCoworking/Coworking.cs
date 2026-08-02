@@ -17,6 +17,31 @@ namespace HomeWorckCoworking
             _frelancers = new List<Freelancer>();
         }
 
+        public bool AddFreelancer(Freelancer freelancer)
+        {
+            if (freelancer == null)
+            {
+                return false;
+            }
+
+            _frelancers.Add(freelancer);
+            return true;
+        }
+
+        public bool DeleteFreelancer(string freelancerName)
+        {
+            foreach (Freelancer freelancer in _frelancers)
+            {
+                if (freelancer.GetName() == freelancerName)
+                {
+                    _frelancers.Remove(freelancer);
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
         public bool GetFrelancerNameAt(int index, out string frelancerName)
         {
             if (_frelancers.Count() < index || index == null || index < 0)
