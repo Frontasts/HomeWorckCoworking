@@ -54,18 +54,6 @@ namespace HomeWorckCoworking
             return freelansers;
         }
 
-        public bool GetFrelancerNameAt(int index, out string frelancerName)
-        {
-            if (_freelancers.Count() < index || index == null || index < 0)
-            {
-                frelancerName = "";
-                return false;
-            }
-
-            frelancerName = _freelancers[index].GetName();
-            return true;
-        }
-
         public string GetName()
         {
             return _name;
