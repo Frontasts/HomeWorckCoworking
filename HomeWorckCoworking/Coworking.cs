@@ -17,6 +17,18 @@ namespace HomeWorckCoworking
             _frencers = new List<Freelancer>();
         }
 
+        public bool GetFrelancerNameAt(int index, out string frelancerName)
+        {
+            if (_frencers.Count() < index || index == null || index < 0)
+            {
+                frelancerName = "";
+                return false;
+            }
+
+            frelancerName = _frencers[index].GetName();
+            return true;
+        }
+
         public string GetName()
         {
             return _name;
