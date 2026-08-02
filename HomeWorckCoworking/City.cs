@@ -91,6 +91,29 @@ namespace HomeWorckCoworking
             return false;
         }
 
+        public bool DeleteFrelancerFromCoworking(string coworkingName, string freelancerName)
+        {
+            if (coworkingName == null || coworkingName == string.Empty)
+            {
+                return false;
+            }
+            if (freelancerName == null || freelancerName == string.Empty)
+            {
+                return false;
+            }
+
+            foreach (Coworking coworking in _coworking)
+            {
+                if (coworking.GetName() == coworkingName)
+                {
+                    coworking.DeleteFreelancer(freelancerName);
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
         public void DeleteFrelancerFromAllCoworking(string freelancerName)
         {
             if (freelancerName == null || freelancerName == string.Empty)
@@ -102,6 +125,25 @@ namespace HomeWorckCoworking
             {
                 coworking.DeleteFreelancer(freelancerName);
             }
+        }
+
+        public List<Freelancer> GetAllFreelancerFromCoworking(string coworkingName)
+        {
+            if (coworkingName == null || coworkingName == string.Empty)
+            {
+                return null;
+            }
+
+            foreach (Coworking coworking in _coworking)
+            {
+                if (coworking.GetName() == coworkingName)
+                {
+                    List<Freelancer> freelancers = coworking.GetCopyFreelancerList();
+                    return freelancers;
+                }
+            }
+
+            return null;
         }
 
         public string GetName()
