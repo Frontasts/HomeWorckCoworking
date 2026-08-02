@@ -23,6 +23,19 @@ namespace HomeWorckCoworking
             _coworking = new List<Coworking>();
         }
 
+        public bool AddCoworking(string nameCoworking)
+        {
+            if (nameCoworking == null || nameCoworking == string.Empty)
+            {
+                return false;
+            }
+
+            Coworking coworking = new Coworking(nameCoworking);
+            _coworking.Add(coworking);
+
+            return true;
+        }
+
         public string GetName()
         {
             return _name;
