@@ -18,22 +18,27 @@ namespace HomeWorckCoworking
 
         public void Run()
         {
-            char inputCommand = MainMenu();
+            bool isRunProgram = true;
 
-            switch (inputCommand) 
-            {
-                case managementCityCommand:
-                    ManagementCity();
-                    break; 
+            while (isRunProgram)
+            { 
+                char inputCommand = MainMenu();
 
-                case managementCoworkingCommand:
-                    ManagementCoworking();
-                    break; 
+                switch (inputCommand)
+                {
+                    case managementCityCommand:
+                        ManagementCity();
+                        break;
 
-                case managementFreelancerCommand: 
-                    ManagementFreelancer();
-                    break;
+                    case managementCoworkingCommand:
+                        ManagementCoworking();
+                        break;
 
+                    case managementFreelancerCommand:
+                        ManagementFreelancer();
+                        break;
+
+                }
             }
         }
 
