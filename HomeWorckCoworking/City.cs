@@ -38,7 +38,7 @@ namespace HomeWorckCoworking
         
         public bool GetNameCoworkingAt(int index, out string nameCoworking)
         {
-            if (_coworking.Count() < index || index == null || index < 0)
+            if (_coworking.Count() - 1 < index || index == null || index < 0)
             {
                 nameCoworking = "";
                 return false;
