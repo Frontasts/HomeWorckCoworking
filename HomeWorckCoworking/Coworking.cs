@@ -9,12 +9,12 @@ namespace HomeWorckCoworking
     public class Coworking
     {
         private string _name;
-        private List<Freelancer> _frelancers;
+        private List<Freelancer> _freelancers;
 
         public Coworking(string name)
         {
             _name = name;
-            _frelancers = new List<Freelancer>();
+            _freelancers = new List<Freelancer>();
         }
 
         public bool AddFreelancer(Freelancer freelancer)
@@ -24,17 +24,17 @@ namespace HomeWorckCoworking
                 return false;
             }
 
-            _frelancers.Add(freelancer);
+            _freelancers.Add(freelancer);
             return true;
         }
 
         public bool DeleteFreelancer(string freelancerName)
         {
-            foreach (Freelancer freelancer in _frelancers)
+            foreach (Freelancer freelancer in _freelancers)
             {
                 if (freelancer.GetName() == freelancerName)
                 {
-                    _frelancers.Remove(freelancer);
+                    _freelancers.Remove(freelancer);
                     return true;
                 }
             }
@@ -44,13 +44,13 @@ namespace HomeWorckCoworking
 
         public bool GetFrelancerNameAt(int index, out string frelancerName)
         {
-            if (_frelancers.Count() < index || index == null || index < 0)
+            if (_freelancers.Count() < index || index == null || index < 0)
             {
                 frelancerName = "";
                 return false;
             }
 
-            frelancerName = _frelancers[index].GetName();
+            frelancerName = _freelancers[index].GetName();
             return true;
         }
 
