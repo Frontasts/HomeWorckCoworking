@@ -8,11 +8,18 @@ namespace HomeWorckCoworking
 {
     public class Coworking
     {
+        private string _name;
         private List<Freelancer> _frencers;
 
-        public Coworking()
+        public Coworking(string name)
         {
+            _name = name;
             _frencers = new List<Freelancer>();
+        }
+
+        public string GetName()
+        {
+            return _name;
         }
     }
 }
