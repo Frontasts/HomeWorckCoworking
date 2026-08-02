@@ -503,11 +503,7 @@ namespace HomeWorckCoworking
                             {
                                 foreach (City city in _cities)
                                 {
-                                    for (int index = 0; isListCoworkingNotOver; index++)
-                                    {
-                                        isListCoworkingNotOver = city.GetNameCoworkingAt(index, out string coworkingName);
-                                        city.DeleteFrelancerFromCoworking(coworkingName, targetFrelancer.GetName());
-                                    }
+                                    city.DeleteFrelancerFromAllCoworking(targetFrelancer.GetName());
                                 }
                                 _freelancers.Remove(targetFrelancer);
 
