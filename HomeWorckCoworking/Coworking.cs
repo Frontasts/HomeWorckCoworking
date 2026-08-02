@@ -42,6 +42,18 @@ namespace HomeWorckCoworking
             return false;
         }
 
+        public List<Freelancer> GetCopyFreelancerList()
+        {
+            int freelancersLenght = _freelancers.Count;
+
+            Freelancer[] tempArrayFreelancers = new Freelancer[freelancersLenght];
+
+            _freelancers.CopyTo(tempArrayFreelancers);
+            List<Freelancer> freelansers = tempArrayFreelancers.ToList();
+
+            return freelansers;
+        }
+
         public bool GetFrelancerNameAt(int index, out string frelancerName)
         {
             if (_freelancers.Count() < index || index == null || index < 0)
