@@ -91,7 +91,7 @@ namespace HomeWorckCoworking
             return false;
         }
 
-        public bool DeleteFrelancerFromCoworking(string coworkingName, string freelancerName)
+        public bool DeleteFreelancerFromCoworking(string coworkingName, string freelancerName)
         {
             if (coworkingName == null || coworkingName == string.Empty)
             {
@@ -114,7 +114,7 @@ namespace HomeWorckCoworking
             return false;
         }
 
-        public void DeleteFrelancerFromAllCoworking(string freelancerName)
+        public void DeleteFreelancerFromAllCoworking(string freelancerName)
         {
             if (freelancerName == null || freelancerName == string.Empty)
             {

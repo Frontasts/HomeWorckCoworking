@@ -75,7 +75,6 @@ namespace HomeWorckCoworking
                         return _ManagementCoworkingCommand;
                         break;
 
-
                     case _ManagementFreelancerCommand:
                         isValidInputKey = true;
                         return _ManagementFreelancerCommand;
@@ -102,8 +101,8 @@ namespace HomeWorckCoworking
             {
                 Console.Clear();
 
-                Console.WriteLine("--Сеть коворкингов \"ООО КОВОРКИНГ\"--");
-                Console.WriteLine("--Управление городами--");
+                Console.WriteLine("Сеть коворкингов \"ООО КОВОРКИНГ\"");
+                Console.WriteLine("Управление городами");
                 Console.WriteLine($"{AddCityCommand}. Добавить город");
                 Console.WriteLine($"{DeleteCityCommand}. Удалить город");
                 Console.WriteLine($"{ViewAllCityCommand}. Отобразить все города");
@@ -116,7 +115,7 @@ namespace HomeWorckCoworking
                 {
                     bool isValidCityName = false;
 
-                    Console.WriteLine("\n Введите название города");
+                    Console.WriteLine("\nВведите название города");
                     Console.WriteLine("Название города должно быть от 4 символов");
                     Console.WriteLine($"Чтобы выйти напишите \"{_ExitCommand}\"");
 
@@ -148,8 +147,8 @@ namespace HomeWorckCoworking
                 {
                     bool isValidCityName = false;
 
-                    Console.WriteLine("\n--Введите название города для удаления--");
-                    Console.WriteLine("-Название города должно быть от 4 символов-");
+                    Console.WriteLine("\nВведите название города для удаления");
+                    Console.WriteLine("Название города должно быть от 4 символов");
                     Console.WriteLine($"Чтобы выйти напишите \"{_ExitCommand}\"");
 
                     while (isValidCityName == false)
@@ -248,7 +247,7 @@ namespace HomeWorckCoworking
                 {
                     bool isValidCityName = false;
 
-                    Console.WriteLine("\n Введите название города для добавленния коворкинга");
+                    Console.WriteLine("\nВведите название города для добавленния коворкинга");
                     Console.WriteLine("Название города должно быть от 4 символов");
                     Console.WriteLine($"Чтобы выйти напишите \"{_ExitCommand}\"");
 
@@ -418,7 +417,6 @@ namespace HomeWorckCoworking
                     isManagementCoworking = false;
                 }
             }
-
         }
 
         private void ManagementFreelancer()
@@ -521,7 +519,7 @@ namespace HomeWorckCoworking
                             {
                                 foreach (City city in _cities)
                                 {
-                                    city.DeleteFrelancerFromAllCoworking(targetFrelancer.GetName());
+                                    city.DeleteFreelancerFromAllCoworking(targetFrelancer.GetName());
                                 }
                                 _freelancers.Remove(targetFrelancer);
                                 isValidFreelancerName = true;
@@ -664,7 +662,6 @@ namespace HomeWorckCoworking
                                             }
                                         }
                                     }
-
                                 }
                             }
                             else
@@ -749,7 +746,7 @@ namespace HomeWorckCoworking
                                             }
                                             else
                                             {
-                                                bool isSubscription = targetCity.DeleteFrelancerFromCoworking(coworkingName, freelancerName);
+                                                bool isSubscription = targetCity.DeleteFreelancerFromCoworking(coworkingName, freelancerName);
 
                                                 if (isSubscription)
                                                 {
